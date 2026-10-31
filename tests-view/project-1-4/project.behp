@@ -1,0 +1,6 @@
+START =
+  PUSH1value3
+  | PUSH1value2
+  | SUB03
+  | STOP
+  | Delta

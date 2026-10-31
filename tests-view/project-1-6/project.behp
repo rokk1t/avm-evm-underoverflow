@@ -1,0 +1,7 @@
+START =
+  PUSH1value2
+  | PUSH1value5
+  | SUBnotUnderflow
+    + SUBunderflow
+  | STOP
+  | Delta

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace · SuccessfulTermination0001.mpr</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(145deg, #0c0c1d 0%, #1a1a3e 100%);
+    color: #e2e8f0; min-height: 100vh; line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(12, 12, 29, 0.88);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 14px 28px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .header h1 {
+    font-size: 17px; font-weight: 600; color: #f1f5f9;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .stats { display: flex; gap: 10px; font-size: 12px; }
+  .stat {
+    padding: 4px 10px; border-radius: 20px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .controls { margin-left: auto; display: flex; gap: 6px; }
+  .btn {
+    padding: 5px 12px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04); color: #94a3b8;
+    font-size: 12px; cursor: pointer; transition: all 0.2s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.10); color: #f1f5f9; }
+  .btn.active { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25); }
+
+  /* ── Timeline ── */
+  .timeline {
+    max-width: 920px; margin: 28px auto; padding: 0 28px 60px;
+    position: relative;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 46px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, rgba(78,205,196,0.35), rgba(78,205,196,0.05));
+  }
+
+  /* ── Events ── */
+  .event {
+    display: flex; gap: 18px; margin-bottom: 18px; position: relative;
+    animation: fadeIn 0.4s ease-out both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .event.hidden { display: none; }
+
+  .marker {
+    width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+    margin-top: 17px; margin-left: 39px; position: relative; z-index: 1;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .event:hover .marker { transform: scale(1.4); }
+  .cond-marker { background: #4ecdc4; box-shadow: 0 0 10px rgba(78,205,196,0.5); }
+  .step-marker { background: #a78bfa; box-shadow: 0 0 10px rgba(167,139,250,0.5); }
+  .act-marker  { background: #f472b6; box-shadow: 0 0 10px rgba(244,114,182,0.5); }
+  .txt-marker  { background: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,0.5); }
+
+  .card {
+    flex: 1;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 14px 18px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .badge {
+    padding: 2px 9px; border-radius: 4px; font-size: 11px;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .cond-badge { background: rgba(78,205,196,0.14); color: #4ecdc4; }
+  .step-badge { background: rgba(167,139,250,0.14); color: #a78bfa; }
+  .act-badge  { background: rgba(244,114,182,0.14); color: #f472b6; }
+  .txt-badge  { background: rgba(251,191,36,0.14); color: #fbbf24; }
+  .target { font-size: 11px; color: #475569; }
+  .step-name {
+    font-size: 15px; font-weight: 600;
+    font-family: var(--mono);
+    color: #c4b5fd;
+  }
+  .act-target {
+    font-size: 12px; color: #94a3b8;
+    font-family: var(--mono);
+  }
+  .act-text {
+    margin-top: 4px;
+    font-size: 13px;
+    font-family: var(--mono);
+    color: #f9a8d4;
+  }
+
+  /* ── Diff table ── */
+  .diff h4 { font-size: 12px; color: #94a3b8; margin-bottom: 6px; font-weight: 500; }
+  .diff table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+    font-family: var(--mono);
+  }
+  .diff td { padding: 4px 10px; }
+  .diff .old { color: #f87171; background: rgba(239,68,68,0.07); border-radius: 3px; }
+  .diff .new { color: #4ade80; background: rgba(34,197,94,0.07); border-radius: 3px; }
+  .diff .cur { color: #64748b; }   /* dynamic var, carried over unchanged */
+
+  /* ── Constants (collapsible) ── */
+  details { margin-top: 10px; }
+  summary {
+    cursor: pointer; font-size: 11px; color: #475569;
+    padding: 4px 0; user-select: none; transition: color 0.15s;
+  }
+  summary:hover { color: #94a3b8; }
+  .state-table {
+    width: 100%; border-collapse: collapse; font-size: 11px;
+    font-family: var(--mono); margin-top: 6px;
+  }
+  .state-table td, .state-table th {
+    padding: 2px 8px; text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.025);
+  }
+  .state-table th { color: #475569; font-weight: 500; }
+
+  /* ── Stack panel (evm.codes-style) ── */
+  .card-cols { display: flex; gap: 16px; align-items: flex-start; }
+  .card-main { flex: 1; min-width: 0; }
+  .stack-panel {
+    width: 168px; flex-shrink: 0;
+    font-family: var(--mono);
+  }
+  .stack-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .stack-title {
+    font-size: 10px; letter-spacing: 0.8px; color: #64748b; text-transform: uppercase;
+  }
+  .stack-sp { font-size: 10px; color: #4ecdc4; }
+  .stack-empty {
+    font-size: 12px; color: #334155; font-style: italic; text-align: center;
+    padding: 10px; border: 1px dashed rgba(255,255,255,0.08); border-radius: 6px;
+  }
+  .stack-slot {
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 9px; margin-bottom: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px; font-size: 12px; transition: all 0.2s;
+  }
+  .stack-slot.top {
+    border-color: rgba(78,205,196,0.35);
+    box-shadow: 0 0 0 1px rgba(78,205,196,0.10);
+  }
+  .stack-idx { color: #475569; font-size: 10px; min-width: 18px; text-align: right; }
+  .stack-val { color: #e2e8f0; flex: 1; word-break: break-all; }
+  .stack-slot.pushed { background: rgba(34,197,94,0.10); border-color: rgba(34,197,94,0.32); }
+  .stack-slot.pushed .stack-val { color: #4ade80; }
+  .stack-slot.changed { background: rgba(251,191,36,0.10); border-color: rgba(251,191,36,0.32); }
+  .stack-slot.changed .stack-val { color: #fbbf24; }
+
+  /* ── Verdict ── */
+  .verdict {
+    font-size: 15px; font-weight: 600; color: #fbbf24;
+    padding: 6px 0; text-shadow: 0 0 20px rgba(251,191,36,0.25);
+  }
+
+  @media (max-width: 640px) {
+    .header { padding: 10px 14px; }
+    .timeline { padding: 0 14px 40px; }
+    .marker { margin-left: 19px; }
+    .timeline::before { left: 26px; }
+    .card-cols { flex-direction: column; }
+    .stack-panel { width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>📋 SuccessfulTermination0001.mpr</h1>
+    <div class="stats">
+      <span class="stat">🔹 5 conditions</span>
+      <span class="stat">▶ 4 steps</span>
+      <span class="stat">⚡ 0 actions</span>
+      <span class="stat">💬 1 messages</span>
+    </div>
+    <div class="controls">
+      <button class="btn active" onclick="toggle('cond',this)">Conditions</button>
+      <button class="btn active" onclick="toggle('step',this)">Steps</button>
+      <button class="btn active" onclick="toggle('act',this)">Actions</button>
+      <button class="btn active" onclick="toggle('txt',this)">Messages</button>
+      <button class="btn" onclick="xAll(true)">Expand All</button>
+      <button class="btn" onclick="xAll(false)">Collapse All</button>
+    </div>
+  </div>
+  <div class="timeline">
+<div class="event cond"><div class="marker cond-marker"></div><div class="card"><div class="card-head"><span class="badge cond-badge">INITIAL</span><span class="target">all</span></div><div class="card-cols"><div class="card-main"><div class="diff"><h4>Initial state</h4><table><tr><td class="cur" colspan="2">gas = 100</td></tr><tr><td class="cur" colspan="2">halted = false</td></tr><tr><td class="cur" colspan="2">pc = 0</td></tr><tr><td class="cur" colspan="2">sp = 0</td></tr><tr><td class="cur" colspan="2">spMax = spEmpty + 1024</td></tr></table></div><details><summary>Constants (4)</summary><table class="state-table"><tr><th>State</th></tr><tr><td>Gbase = 2</td></tr><tr><td>Gjumpdest = 1</td></tr><tr><td>Gverylow = 3</td></tr><tr><td>spEmpty = 0</td></tr></table></details></div><div class="stack-panel"><div class="stack-head"><span class="stack-title">STACK</span><span class="stack-sp">sp = 0</span></div><div class="stack-empty">∅ empty</div></div></div></div></div>
+<div class="event step"><div class="marker step-marker"></div><div class="card"><div class="card-head"><span class="badge step-badge">Step #0</span><span class="step-name">PUSH1value</span></div></div></div>
+<div class="event cond"><div class="marker cond-marker"></div><div class="card"><div class="card-head"><span class="badge cond-badge">ENVIRONMENT</span><span class="target">all</span></div><div class="card-cols"><div class="card-main"><div class="diff"><h4>Tracked state</h4><table><tr><td class="old">gas = 100</td><td class="new">gas = 97</td></tr><tr><td class="cur" colspan="2">halted = false</td></tr><tr><td class="old">pc = 0</td><td class="new">pc = 2</td></tr><tr><td class="old">sp = 0</td><td class="new">sp = 1</td></tr><tr><td class="old">spMax = spEmpty + 1024</td><td class="new">spMax = 1024 + spEmpty</td></tr></table></div><details><summary>Constants (4)</summary><table class="state-table"><tr><th>State</th></tr><tr><td>Gbase = 2</td></tr><tr><td>Gjumpdest = 1</td></tr><tr><td>Gverylow = 3</td></tr><tr><td>spEmpty = 0</td></tr></table></details></div><div class="stack-panel"><div class="stack-head"><span class="stack-title">STACK</span><span class="stack-sp">sp = 1</span></div><div class="stack-slot top pushed"><span class="stack-idx">1</span><span class="stack-val">[0, 256)</span></div></div></div></div></div>
+<div class="event step"><div class="marker step-marker"></div><div class="card"><div class="card-head"><span class="badge step-badge">Step #1</span><span class="step-name">PUSH1value</span></div></div></div>
+<div class="event cond"><div class="marker cond-marker"></div><div class="card"><div class="card-head"><span class="badge cond-badge">ENVIRONMENT</span><span class="target">all</span></div><div class="card-cols"><div class="card-main"><div class="diff"><h4>Tracked state</h4><table><tr><td class="old">gas = 97</td><td class="new">gas = 94</td></tr><tr><td class="cur" colspan="2">halted = false</td></tr><tr><td class="old">pc = 2</td><td class="new">pc = 4</td></tr><tr><td class="old">sp = 1</td><td class="new">sp = 2</td></tr><tr><td class="cur" colspan="2">spMax = 1024 + spEmpty</td></tr></table></div><details><summary>Constants (4)</summary><table class="state-table"><tr><th>State</th></tr><tr><td>Gbase = 2</td></tr><tr><td>Gjumpdest = 1</td></tr><tr><td>Gverylow = 3</td></tr><tr><td>spEmpty = 0</td></tr></table></details></div><div class="stack-panel"><div class="stack-head"><span class="stack-title">STACK</span><span class="stack-sp">sp = 2</span></div><div class="stack-slot top pushed"><span class="stack-idx">2</span><span class="stack-val">[0, 256)</span></div><div class="stack-slot"><span class="stack-idx">1</span><span class="stack-val">[0, 256)</span></div></div></div></div></div>
+<div class="event step"><div class="marker step-marker"></div><div class="card"><div class="card-head"><span class="badge step-badge">Step #2</span><span class="step-name">SUBnotUnderflow</span></div></div></div>
+<div class="event cond"><div class="marker cond-marker"></div><div class="card"><div class="card-head"><span class="badge cond-badge">ENVIRONMENT</span><span class="target">all</span></div><div class="card-cols"><div class="card-main"><div class="diff"><h4>Tracked state</h4><table><tr><td class="old">gas = 94</td><td class="new">gas = 91</td></tr><tr><td class="cur" colspan="2">halted = false</td></tr><tr><td class="old">pc = 4</td><td class="new">pc = 5</td></tr><tr><td class="old">—</td><td class="new">0 ≤ sOldValues(1) &lt; 256</td></tr><tr><td class="old">sp = 2</td><td class="new">sp = 1</td></tr><tr><td class="cur" colspan="2">spMax = 1024 + spEmpty</td></tr><tr><td class="old">—</td><td class="new">underflow = false</td></tr></table></div><div class="diff"><h4>Predicates</h4><table><tr><td class="cur">s(2) - sOldValues(1) ≥ 0</td></tr></table></div><details><summary>Constants (4)</summary><table class="state-table"><tr><th>State</th></tr><tr><td>Gbase = 2</td></tr><tr><td>Gjumpdest = 1</td></tr><tr><td>Gverylow = 3</td></tr><tr><td>spEmpty = 0</td></tr></table></details></div><div class="stack-panel"><div class="stack-head"><span class="stack-title">STACK</span><span class="stack-sp">sp = 1</span></div><div class="stack-slot top changed"><span class="stack-idx">1</span><span class="stack-val">(s(2) - sOldValues(1)) % 115792089237316195423570985008687907853269984665640564039457584007913129639936</span></div></div></div></div></div>
+<div class="event step"><div class="marker step-marker"></div><div class="card"><div class="card-head"><span class="badge step-badge">Step #3</span><span class="step-name">STOP</span></div></div></div>
+<div class="event txt"><div class="marker txt-marker"></div><div class="card"><div class="card-head"><span class="badge txt-badge">Verdict</span></div><p class="verdict">SuccessfulTermination detected</p></div></div>
+<div class="event cond"><div class="marker cond-marker"></div><div class="card"><div class="card-head"><span class="badge cond-badge">FINITE</span><span class="target">all</span></div><div class="card-cols"><div class="card-main"><div class="diff"><h4>Tracked state</h4><table><tr><td class="cur" colspan="2">gas = 91</td></tr><tr><td class="old">halted = false</td><td class="new">halted = true</td></tr><tr><td class="cur" colspan="2">pc = 5</td></tr><tr><td class="cur" colspan="2">0 ≤ sOldValues(1) &lt; 256</td></tr><tr><td class="cur" colspan="2">sp = 1</td></tr><tr><td class="cur" colspan="2">spMax = 1024 + spEmpty</td></tr><tr><td class="cur" colspan="2">underflow = false</td></tr></table></div><div class="diff"><h4>Predicates</h4><table><tr><td class="cur">s(2) - sOldValues(1) ≥ 0</td></tr></table></div><details><summary>Constants (4)</summary><table class="state-table"><tr><th>State</th></tr><tr><td>Gbase = 2</td></tr><tr><td>Gjumpdest = 1</td></tr><tr><td>Gverylow = 3</td></tr><tr><td>spEmpty = 0</td></tr></table></details></div><div class="stack-panel"><div class="stack-head"><span class="stack-title">STACK</span><span class="stack-sp">sp = 1</span></div><div class="stack-slot top"><span class="stack-idx">1</span><span class="stack-val">(s(2) - sOldValues(1)) % 115792089237316195423570985008687907853269984665640564039457584007913129639936</span></div></div></div></div></div>
+  </div>
+  <script>
+    function toggle(cls, btn) {
+      btn.classList.toggle('active');
+      document.querySelectorAll('.event.' + cls).forEach(e => e.classList.toggle('hidden'));
+    }
+    function xAll(open) {
+      document.querySelectorAll('details').forEach(d => d.open = open);
+    }
+  </script>
+</body>
+</html>

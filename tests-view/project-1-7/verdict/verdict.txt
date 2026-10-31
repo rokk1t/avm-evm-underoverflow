@@ -1,0 +1,10 @@
+SuccessfulTermination traces:1
+List of non applicable actions:
+	ADDnotOverflow
+Number of application for each action:
+	ADDnotOverflow:0
+	ADDoverflow:1
+	PUSH1value5:1
+	PUSH32valueMax:1
+	STOP:1
+Generation time:0.102793s

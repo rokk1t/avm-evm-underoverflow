@@ -1,0 +1,14 @@
+START =
+  JUMPDEST
+  | PUSH1value1
+  | POP
+  | PUSH1value5
+  | PUSH1value2
+  | SWAP1
+  | SUB03
+  | DUP1
+  | ADD01
+  | PUSH0
+  | ADD01
+  | STOP
+  | Delta

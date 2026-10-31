@@ -1,0 +1,7 @@
+START =
+  PUSH32valueMax
+  | PUSH1value5
+  | ADDnotOverflow
+    + ADDoverflow
+  | STOP
+  | Delta

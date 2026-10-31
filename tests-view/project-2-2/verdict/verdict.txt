@@ -1,0 +1,7 @@
+SuccessfulTermination traces:1
+List of non applicable actions:
+Number of application for each action:
+	PUSH1value:2
+	STOP:1
+	SUB03:1
+Generation time:0.094569s

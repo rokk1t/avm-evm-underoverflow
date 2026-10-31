@@ -1,0 +1,260 @@
+mscdocument SuccessfulTermination0001;
+msc SuccessfulTermination0001;
+
+
+all: condition INITIAL /*$
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+spMax == spEmpty + 1024 && 
+spEmpty == 0 && 
+sp == 0 && 
+pc == 0 && 
+halted == 0 && 
+gas == 100 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$JUMPDEST() prot_no=0; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+spMax == spEmpty + 1024 && 
+spEmpty == 0 && 
+sp == 0 && 
+halted == 0 && 
+pc == 1 && 
+gas == 99 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$PUSH1value1() prot_no=1; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((1)) == 1 && 
+sp == 1 && 
+gas == 96 && 
+pc == 3 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$POP() prot_no=2; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((1)) == 1 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 && 
+pc == 4 && 
+gas == 94 && 
+sp == 0 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$PUSH1value5() prot_no=3; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+spMax == 1024 + spEmpty && 
+spEmpty == 0 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+pc == 6 && 
+gas == 91 && 
+s((1)) == 5 && 
+sp == 1 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$PUSH1value2() prot_no=4; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((2)) == 2 && 
+sp == 2 && 
+gas == 88 && 
+pc == 8 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+s((1)) == 5 && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$SWAP1() prot_no=5; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+sp == 2 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 && 
+pc == 9 && 
+gas == 85 && 
+s((2)) == 5 && 
+s((1)) == 2 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$SUB03() prot_no=6; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((1)) == 3 && 
+(!((underflow))) && 
+sOldValues((1)) == 2 && 
+sp == 1 && 
+gas == 82 && 
+pc == 10 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+s((2)) == 5 && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$DUP1() prot_no=7; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((2)) == 3 && 
+sp == 2 && 
+gas == 79 && 
+pc == 11 && 
+(!((underflow))) && 
+sOldValues((1)) == 2 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+spEmpty == 0 && 
+s((1)) == 3 && 
+spMax == 1024 + spEmpty &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$ADD01() prot_no=8; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+(!((overflow))) && 
+s((1)) == 6 && 
+s((2)) == 3 && 
+spEmpty == 0 && 
+spMax == 1024 + spEmpty && 
+(!((underflow))) && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+pc == 12 && 
+gas == 76 && 
+sp == 1 && 
+sOldValues((1)) == 3 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$PUSH0() prot_no=9; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((2)) == 0 && 
+sp == 2 && 
+gas == 74 && 
+pc == 13 && 
+(!((overflow))) && 
+(!((underflow))) && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+sOldValues((1)) == 3 && 
+spMax == 1024 + spEmpty && 
+s((1)) == 6 && 
+spEmpty == 0 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$ADD01() prot_no=10; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((1)) == 6 && 
+(!((overflow))) && 
+sOldValues((1)) == 6 && 
+sp == 1 && 
+gas == 71 && 
+pc == 14 && 
+(!((underflow))) && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+spEmpty == 0 && 
+s((2)) == 0 && 
+spMax == 1024 + spEmpty &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$STOP() prot_no=11; local_vars=(UNDEFINED)$*/;
+
+text 'SuccessfulTermination detected';
+all: condition FINITE /*$
+s((1)) == 6 && 
+(!((overflow))) && 
+sOldValues((1)) == 6 && 
+sp == 1 && 
+gas == 71 && 
+pc == 14 && 
+(!((underflow))) && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+spEmpty == 0 && 
+s((2)) == 0 && 
+spMax == 1024 + spEmpty && 
+halted &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+endmsc;

@@ -1,0 +1,27 @@
+obj(
+	/* model_path:"/path/to/test", */
+  /* tactic: dfs, */
+  /* with_logger: 1, */
+  /* forward: 1, */
+  /* nodes: 0, */
+  visited_type: implication,
+  /* max_level: 0, */
+  /* print_act: 1, */
+  /* print_env: 1, */
+  /* console_mode: 1, */
+  console_colors: 1,
+  old_client: 1,
+  /* asm_preprocessor: 0, */
+  /* concretize: none, */
+  message_interpretation: fifo,
+  /* amatch: 0, */
+  /* mmatch: 0, */
+  /* max_traces: 0, */
+  /* ignore_act: 0, */
+  /* concrete2c: 0, */
+  /* running_time: 0, */
+  /* collectST: 0, */
+  /* qe_timeout: 0, */
+  /* matcher_no_main: 0, */
+  /* eliminate_interleaving: 0 */
+)

@@ -1,0 +1,8 @@
+SuccessfulTermination traces:2
+List of non applicable actions:
+Number of application for each action:
+	PUSH1value:2
+	STOP:2
+	SUBnotUnderflow:1
+	SUBunderflow:1
+Generation time:0.148412s

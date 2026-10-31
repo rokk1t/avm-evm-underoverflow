@@ -1,0 +1,6 @@
+START =
+  PUSH32value
+  | PUSH1value
+  | ADD01
+  | STOP
+  | Delta

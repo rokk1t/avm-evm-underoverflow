@@ -1,0 +1,109 @@
+mscdocument SuccessfulTermination0002;
+msc SuccessfulTermination0002;
+
+
+all: condition INITIAL /*$
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+spMax == spEmpty + 1024 && 
+spEmpty == 0 && 
+sp == 0 && 
+pc == 0 && 
+halted == 0 && 
+gas == 100 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$PUSH32value() prot_no=0; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((1)) < 115792089237316195423570985008687907853269984665640564039457584007913129639936 && 
+0 <= s((1)) && 
+sp == 1 && 
+gas == 97 && 
+pc == 33 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$PUSH1value() prot_no=1; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+s((1)) < 115792089237316195423570985008687907853269984665640564039457584007913129639936 && 
+s((2)) < 256 && 
+0 <= s((1)) && 
+0 <= s((2)) && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+pc == 35 && 
+gas == 94 && 
+sp == 2 &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$ADDoverflow() prot_no=2; local_vars=(UNDEFINED)$*/;
+
+all: condition ENVIRONMENT /*$
+x1 < 115792089237316195423570985008687907853269984665640564039457584007913129639936 && 
+s((2)) < 256 && 
+s((1)) == (s((2)) + x1) % 115792089237316195423570985008687907853269984665640564039457584007913129639936 && 
+0 <= x1 && 
+s((2)) + x1 >= 115792089237316195423570985008687907853269984665640564039457584007913129639936 && 
+0 <= s((2)) && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+halted == 0 && 
+pc == 36 && 
+gas == 91 && 
+sp == 1 && 
+overflow &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+:condition BASIC_PROTOCOL /*$STOP() prot_no=3; local_vars=(UNDEFINED)$*/;
+
+text 'SuccessfulTermination detected';
+all: condition FINITE /*$
+x1 < 115792089237316195423570985008687907853269984665640564039457584007913129639936 && 
+s((2)) < 256 && 
+s((1)) == (s((2)) + x1) % 115792089237316195423570985008687907853269984665640564039457584007913129639936 && 
+0 <= x1 && 
+s((2)) + x1 >= 115792089237316195423570985008687907853269984665640564039457584007913129639936 && 
+0 <= s((2)) && 
+spMax == 1024 + spEmpty && 
+spEmpty == 0 && 
+Gverylow == 3 && 
+Gjumpdest == 1 && 
+Gbase == 2 && 
+pc == 36 && 
+gas == 91 && 
+sp == 1 && 
+overflow && 
+halted &&
+Gbase == 2 &&
+Gjumpdest == 1 &&
+Gverylow == 3 &&
+spEmpty == 0$*/;
+
+endmsc;
