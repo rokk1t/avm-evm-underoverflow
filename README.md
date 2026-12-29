@@ -1,4 +1,8 @@
-# Formal Verification Tests of Ethereum Virtual Machine (EVM) Smart Contract Bytecode for Integer Overflow and Underflow Using the Algebraic Virtual Machine (AVM)
+# Formal Verification of Selected Ethereum Virtual Machine Bytecode Operations for Integer Overflow and Underflow Using the Algebraic Virtual Machine
+
+- **Citation:** V. Rud and V. Peschanenko, *Problems in Programming*, 2026, No. 4, pp. 195–202.
+- **Journal:** <https://pp.isofts.kiev.ua/index.php/ojs1/article/view/1077>
+- **DOI:** <https://doi.org/10.15407/pp2026.04.195>
 
 ## Repository Structure
 
@@ -27,7 +31,8 @@
 ## Reproduction Limitations
 
 AVM is proprietary software of Private Enterprise "LitSoft" and is not publicly distributed:
-it is omitted from the public version of this repository and included only in the package for editors and reviewers (`avm/`).
+it is omitted from this public repository and was provided only in the package for editors and reviewers (`avm/`).
+Rerunning the tests requires authorized access to a compatible version of AVM.
 
 ## Reproduction Requirements
 
@@ -48,18 +53,18 @@ Running the tests requires:
 
 ## Reported Tests
 
-| Directory     | Description         | Operands | Branching | Traces | Result                     |
-| ------------- | ------------------- | -------- | --------- | ------ | -------------------------- |
-| `project-1-1` | 2 + 3               | concrete | no        | 1      | no overflow                |
-| `project-1-2` | 5 − 2               | concrete | no        | 1      | no underflow               |
-| `project-1-3` | 5 + (2$^{256}$ − 1) | concrete | no        | 1      | overflow                   |
-| `project-1-4` | 2 − 3               | concrete | no        | 1      | underflow                  |
-| `project-1-5` | 2 + 3               | concrete | yes       | 1      | no overflow                |
-| `project-1-6` | 5 − 2               | concrete | yes       | 1      | no underflow               |
-| `project-1-7` | 5 + (2$^{256}$ − 1) | concrete | yes       | 1      | overflow                   |
-| `project-1-8` | 2 − 3               | concrete | yes       | 1      | underflow                  |
-| `project-2-1` | a + b               | symbolic | no        | 1      | overflow / no overflow     |
-| `project-2-2` | a - b               | symbolic | no        | 1      | underflow / no underflow   |
-| `project-2-3` | a + b               | symbolic | yes       | 2      | overflow / no overflow     |
-| `project-2-4` | a - b               | symbolic | yes       | 2      | underflow / no underflow   |
-| `project-c1`  | Conformance testing | concrete | no        | 1      | no overflow / no underflow |
+| Directory     | Description               | Operands | Branching | Traces | Result                              |
+| ------------- | ------------------------- | -------- | --------- | ------ | ----------------------------------- |
+| `project-1-1` | 2 + 3                     | concrete | no        | 1      | no overflow                         |
+| `project-1-2` | 5 − 2                     | concrete | no        | 1      | no underflow                        |
+| `project-1-3` | 5 + (2<sup>256</sup> − 1) | concrete | no        | 1      | overflow                            |
+| `project-1-4` | 2 − 3                     | concrete | no        | 1      | underflow                           |
+| `project-1-5` | 2 + 3                     | concrete | yes       | 1      | no overflow                         |
+| `project-1-6` | 5 − 2                     | concrete | yes       | 1      | no underflow                        |
+| `project-1-7` | 5 + (2<sup>256</sup> − 1) | concrete | yes       | 1      | overflow                            |
+| `project-1-8` | 2 − 3                     | concrete | yes       | 1      | underflow                           |
+| `project-2-1` | a + b                     | symbolic | no        | 1      | overflow / no overflow conditions   |
+| `project-2-2` | a − b                     | symbolic | no        | 1      | underflow / no underflow conditions |
+| `project-2-3` | a + b                     | symbolic | yes       | 2      | overflow / no overflow conditions   |
+| `project-2-4` | a − b                     | symbolic | yes       | 2      | underflow / no underflow conditions |
+| `project-c1`  | Conformance testing       | concrete | no        | 1      | no overflow / no underflow          |
